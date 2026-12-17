@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanna Stiekolnikova · UX/UI &amp; AI product designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f0);--soft:light-dark(#5a5a5a,#b4b4b0);--plane:light-dark(#f1f1ee,#1c1c1b);--line:light-dark(#dcdcd8,#333);--red:#e2231a;--redink:light-dark(#c41b13,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.8vw,46px);letter-spacing:-.015em}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav b{font-family:"Inter Tight",Inter,sans-serif;font-size:18px;margin-right:auto}
+nav b i{display:inline-block;width:12px;height:12px;background:var(--red);margin-right:8px;font-style:normal}
+nav a{text-decoration:none;font-weight:500;padding:10px 2px}
+nav a:hover,nav a:focus-visible{color:var(--redink)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.todo{display:inline;background:light-dark(#fff3b0,#4a3f00);color:var(--ink);padding:1px 6px;font-size:14px;border-radius:3px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .lead{font-size:19px;color:var(--soft);margin:20px 0 26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;color:var(--soft);font-size:15px}
+.hero .meta span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:8px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;background:var(--red);min-height:520px;display:flex;justify-content:center;align-items:center;gap:0;padding:30px 10px;overflow:hidden}
+.stage::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border:36px solid rgba(255,255,255,.18);border-radius:50%}
+.stage .phone:first-child{transform:rotate(-4deg) translateX(18px);z-index:1}
+.stage .phone:last-child{transform:rotate(5deg) translate(-18px,40px)}
+/* phone mock-ups */
+.phone{flex:none;width:236px;aspect-ratio:9/18.5;background:#0d0d0d;border-radius:36px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.35);color:#111}
+.scr{background:#fff;border-radius:28px;height:100%;overflow:hidden;font-size:13px;line-height:1.35;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;padding:10px 18px 4px;font-weight:600;font-size:13px}
+.ttl{padding:6px 14px 8px;font:700 17px "Inter Tight",sans-serif}
+.card{margin:0 10px 8px;border-radius:14px;background:#f3f3f0;padding:10px 11px}
+.card.dark{background:#111;color:#fff}
+.card.red{background:#fdecea}
+.chip{display:inline-block;border-radius:20px;padding:2px 8px;font-weight:600;font-size:13px}
+.hi{background:#ffe08a;border-radius:3px;padding:0 2px}
+.src{color:#c41b13;font-weight:600}
+.pill{display:block;text-align:center;margin:auto 10px 12px;background:#e2231a;color:#fff;border-radius:22px;padding:10px;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:6px}
+.dots{display:flex;gap:3px;margin-top:6px}.dots i{flex:1;height:5px;border-radius:3px;background:#ddd}.dots i.on{background:#111}
+/* work index */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.tile{display:block;text-decoration:none;background:var(--plane);padding:22px;border-top:6px solid var(--red)}
+.tile:hover h3,.tile:focus-visible h3{color:var(--redink)}
+.tile small{display:block;color:var(--soft);font-size:14px;margin:10px 0 12px}
+.tile p{color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--line);padding:2px 9px;margin:0 6px 6px 0;border-radius:20px}
+/* case studies */
+.case{border-top:1px solid var(--line)}
+.case.alt{background:var(--plane)}
+.chead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:36px}
+.chead .k{color:var(--redink);font-weight:600;margin-bottom:12px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;font-size:15px}
+.facts dt{color:var(--soft);font-size:14px}.facts dd{margin:0;font-weight:500}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.body h3{margin:26px 0 10px}.body h3:first-child{margin-top:0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:8px 0 6px}
+.steps div{background:var(--bg);border:1px solid var(--line);padding:10px;font-size:14px}
+.case.alt .steps div{background:var(--bg)}
+.steps b{display:block;font-size:15px}
+.steps div.ai{border-color:var(--red)}
+.note{font-size:14px;color:var(--soft)}
+.dec{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.dec li{padding-left:22px;position:relative}
+.dec li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;background:var(--red)}
+.dec b{display:block}
+.screens{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;background:var(--ink);padding:30px 16px;align-content:center}
+.case.alt .screens{background:#111}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.measure div{border-left:3px solid var(--red);padding:4px 0 4px 12px;font-size:15px}
+.measure b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:19px}
+/* kit sheet */
+.kit{background:#fff;color:#111;padding:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:14px;border:1px solid var(--line)}
+.kit section{border:1px dashed #c9c9c4;padding:12px;border-radius:8px}
+.kit h4{margin:0 0 8px;font:600 13px Inter,sans-serif;color:#666}
+.kit .chip{margin:0 4px 4px 0}
+/* process */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.flow div{background:var(--plane);padding:18px}
+.flow b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:20px;margin-bottom:8px}
+.flow .me{color:var(--ink);font-size:15px}.flow .ai{color:var(--soft);font-size:15px;margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.flow .ai::before{content:"AI: ";font-weight:600;color:var(--redink)}
+.flow .me::before{content:"Me: ";font-weight:600}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.skills{display:grid;gap:18px}
+.skills h3{font-size:17px;margin-bottom:8px}
+footer{background:var(--red);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer h2{max-width:16ch}
+footer a{color:#fff;font-weight:600}
+footer .todo{color:#111}
+@media(max-width:900px){.hero .wrap,.chead,.body,.about .wrap{grid-template-columns:minmax(0,1fr)}.grid3,.measure{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:460px}}
+@media(max-width:520px){.stage .phone:last-child{display:none}.stage .phone:first-child{transform:none}.flow,.kit{grid-template-columns:minmax(0,1fr)}nav a{display:none}nav a.cv{display:inline}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ nav,.cta{display:none}
+ body{font-size:13px}
+ .band{padding:10mm 4mm}
+ .case,.process,.about{break-before:page}
+ .phone{box-shadow:none}
+ .stage{min-height:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><i></i>Hanna Stiekolnikova</b><a href="#work">Work</a><a href="#process">How I work with AI</a><a href="#about">About</a><a class="cv" href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>I design AI products that people understand and trust.</h1>
+  <p class="lead">Designer who also builds. I take ideas from user research to Figma prototypes to working code, and I design AI interfaces that people understand and trust, accessible from the start.</p>
+  <div class="cta"><a class="btn main" href="#work">See case studies</a><a class="btn" href="#contact">Get in touch</a></div>
+  <div class="meta"><span>Open to internships and junior roles · available now</span><span>Zurich area, Switzerland</span><span>English C1 · German B2 · sign language</span></div>
+ </div>
+ <div class="stage" aria-label="Phone mock-ups of the Klar and Reroute concepts">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>9:41</span><span>Klar</span></div>
+   <div class="ttl">Letter from the tax office</div>
+   <div class="card dark"><b>In short</b><br>You need to send your 2025 tax return. <span style="color:#ffb3ad">Deadline: 31 March.</span></div>
+   <div class="card"><b>What to do</b><br>1. Fill in the online form<br>2. Attach your salary statement<div class="row" style="margin-top:6px"><span class="chip" style="background:#d8f0dd">Sure · from the letter</span></div></div>
+   <div class="card red"><b>Not sure about</b><br>Whether you can ask for more time. <span class="src">Ask the office →</span></div>
+   <span class="pill">Add deadline to calendar</span>
+  </div></div>
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>8:12</span><span>Reroute</span></div>
+   <div class="ttl">Your 8:32 train is cancelled</div>
+   <div class="card red">Signal fault near Olten. Trains expected again around 10:00 <span class="chip" style="background:#fff">likely</span></div>
+   <div class="card"><div class="row"><b>Via Bern</b><b>+18 min</b></div>1 change · seats free<div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+   <div class="card"><div class="row"><b>Wait for next</b><b>+52 min</b></div>direct · may be crowded<div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+   <span class="pill">Take route via Bern</span>
+  </div></div>
+ </div>
+</div></header>
+
+<section class="band" id="work"><div class="wrap">
+ <h2>Selected work</h2>
+ <p class="note" style="margin-top:10px">Three self-initiated concept projects, each about one hard question in AI product design.</p>
+ <div class="grid3">
+  <a class="tile" href="#klar"><h3>Klar: official letters, explained</h3><small>Mobile app · AI explainability</small><p>How do you let people act on an AI summary of a letter that has legal consequences?</p><span class="tag">Research</span><span class="tag">Conversational UX</span><span class="tag">Prototype</span></a>
+  <a class="tile" href="#reroute"><h3>Reroute: when you can't hear the announcement</h3><small>Mobile app · accessible, proactive AI</small><p>How can AI turn a loudspeaker announcement into a fast, visual decision for deaf travellers?</p><span class="tag">Inclusive design</span><span class="tag">Co-design</span><span class="tag">Notifications</span></a>
+  <a class="tile" href="#kit"><h3>Trust Kit: patterns for AI interfaces</h3><small>Design system · Figma</small><p>A small, accessible component library for confidence, sources, feedback and errors.</p><span class="tag">Design system</span><span class="tag">WCAG 2.2</span><span class="tag">Figma variables</span></a>
+ </div>
+</div></section>
+
+<section class="band case" id="klar"><div class="wrap">
+ <div class="chead">
+  <div><div class="k">Case study 1</div><h2>Klar: an AI that explains official letters, and admits what it doesn't know</h2></div>
+  <dl class="facts"><div><dt>Role</dt><dd>Solo designer: research, UX, UI, prototype</dd></div><div><dt>Timeline</dt><dd><span class="todo">e.g. 4 weeks, 2026</span></dd></div><div><dt>Tools</dt><dd>Figma, FigJam, Claude, Claude Code</dd></div><div><dt>Type</dt><dd>Concept project</dd></div></dl>
+ </div>
+ <div class="body">
+  <div>
+   <h3>The problem</h3>
+   <p>Newcomers in Switzerland, me included, get letters from the tax office, health insurer and commune in German, French or Italian. A wrong reading can mean a missed deadline or a fine. Translation apps give words, not meaning: what is this, what do I have to do, by when?</p>
+   <p>AI can summarise a letter in seconds, but a confident summary that is wrong is worse than none. The design question: <b>how do people act on an AI summary while staying in control?</b></p>
+   <h3>Process</h3>
+   <div class="steps"><div><b>Interviews</b>newcomers about their last confusing letter</div><div class="ai"><b>Synthesis</b>affinity map, AI-assisted clustering</div><div><b>Concepts</b>3 directions, sketched</div><div class="ai"><b>Prototype</b>working LLM prototype in code</div><div><b>Test</b>usability sessions</div></div>
+   <p class="note">Red outline: steps where I used AI to go faster.</p>
+   <p><span class="todo">Add your real numbers: how many people you interviewed and tested with, and 2 quotes</span></p>
+  </div>
+  <div>
+   <h3>Key design decisions</h3>
+   <ul class="dec">
+    <li><b>Answer first, letter second</b>The first screen says what it is, what to do and the deadline. The original letter is one tap away.</li>
+    <li><b>Every claim points to its source</b>Tapping a sentence in the summary highlights the exact line in the original letter, so it can be checked in seconds.</li>
+    <li><b>Separate "sure" from "not sure"</b>Facts read from the letter get a green label; anything the AI inferred gets its own card with a next step, such as asking the office.</li>
+    <li><b>The person decides</b>Klar never replies or pays on its own. It prepares; the user confirms.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="screens" style="margin-top:36px" aria-label="Klar screens">
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>9:40</span><span>Klar</span></div>
+   <div class="ttl">Scan a letter</div>
+   <div class="card" style="height:190px;display:grid;place-items:center;background:#e9e9e5;border:2px dashed #999">Hold the letter inside the frame</div>
+   <div class="card">Reading in German. Explaining in <b>English</b> ▾</div>
+   <div class="card">Your letters stay on this phone.</div>
+   <span class="pill">Take photo</span>
+  </div></div>
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>9:41</span><span>Klar</span></div>
+   <div class="ttl">Original letter</div>
+   <div class="card" style="font-family:Georgia,serif;line-height:1.5">Sehr geehrte Damen und Herren,<br>wir bitten Sie, die Steuererklärung 2025 <span class="hi">bis zum 31. März 2026</span> einzureichen. Beizulegen ist der <span class="hi">Lohnausweis</span>.</div>
+   <div class="card dark">"Deadline: 31 March" comes from the highlighted line.</div>
+   <span class="pill">Back to summary</span>
+  </div></div>
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>9:42</span><span>Klar</span></div>
+   <div class="ttl">Ask about this letter</div>
+   <div class="card" style="margin-left:40px;background:#111;color:#fff">What is a Lohnausweis?</div>
+   <div class="card">Your yearly salary statement. Your employer gives it to you, usually in January or February. <span class="src">Source: general knowledge, not this letter</span></div>
+   <div class="card red">I can't see if you work for more than one employer. If so, you need one from each.</div>
+   <span class="pill">Ask another question</span>
+  </div></div>
+ </div>
+ <h3 style="margin:32px 0 6px">How I'd measure success</h3>
+ <div class="measure"><div><b>Time to understand</b>seconds until a tester can say what to do and by when</div><div><b>Correct actions</b>share of testers who act correctly on a tricky letter</div><div><b>Checked claims</b>how often people open the source, and whether trust fits accuracy</div></div>
+ <p style="margin-top:14px"><span class="todo">After testing: add results and what you changed because of them</span></p>
+</div></section>
+
+<section class="band case alt" id="reroute"><div class="wrap">
+ <div class="chead">
+  <div><div class="k">Case study 2</div><h2>Reroute: disruption alerts for travellers who can't hear the announcement</h2></div>
+  <dl class="facts"><div><dt>Role</dt><dd>Solo designer: research in sign language, UX, UI</dd></div><div><dt>Timeline</dt><dd><span class="todo">e.g. 3 weeks, 2026</span></dd></div><div><dt>Tools</dt><dd>Figma, FigJam, ChatGPT, Claude</dd></div><div><dt>Type</dt><dd>Concept project</dd></div></dl>
+ </div>
+ <div class="body">
+  <div>
+   <h3>The problem</h3>
+   <p>When a train is cancelled, the first news comes from the loudspeaker. Deaf and hard-of-hearing travellers, and anyone with headphones in, learn it last. Then they must work out alone whether to wait or change route, while screens lag behind the announcement.</p>
+   <p>An AI can predict delays and suggest alternatives, but predictions are uncertain. <b>How can AI turn a spoken announcement into a visual decision, with its uncertainty, in a 10-second glance?</b></p>
+   <h3>Process</h3>
+   <div class="steps"><div><b>Interviews</b>deaf and hard-of-hearing commuters, in sign language</div><div class="ai"><b>Journey map</b>emotions and decision points</div><div><b>Co-design</b>workshop with deaf participants</div><div class="ai"><b>Variants</b>AI-generated layout options, I chose and refined</div><div><b>Test</b>timed choice test on a platform</div></div>
+   <p><span class="todo">Add your real numbers and a photo of the journey map</span></p>
+  </div>
+  <div>
+   <h3>Key design decisions</h3>
+   <ul class="dec">
+    <li><b>Lead with the decision, not the data</b>The alert asks one question, "wait or change?", and shows the best option with its trade-off.</li>
+    <li><b>Uncertainty in plain words</b>"Likely" and "unsure" labels plus a 4-dot confidence bar, never percentages that suggest false precision.</li>
+    <li><b>Say why</b>Every suggestion has one line of reasoning: "seats free, 1 change".</li>
+    <li><b>Nothing depends on sound</b>Every announcement becomes text plus a distinct vibration pattern, and it only fires when the disruption changes the user's own trip.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="screens" style="margin-top:36px" aria-label="Reroute screens">
+  <div class="phone"><div class="scr" style="background:#1b1b1b;color:#fff">
+   <div class="bar"><span>8:11</span><span>Lock screen</span></div>
+   <div style="font:700 44px 'Inter Tight';text-align:center;margin:18px 0">8:11</div>
+   <div class="card" style="background:#fff;color:#111"><b>Reroute</b> · now<br>Your 8:32 is cancelled. Leaving via Bern gets you in +18 min. <b>Take it?</b></div>
+   <div class="row" style="margin:0 10px"><span class="pill" style="margin:0;flex:1">Take it</span><span class="pill" style="margin:0;flex:1;background:#444">Options</span></div>
+  </div></div>
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>8:12</span><span>Reroute</span></div>
+   <div class="ttl">Why this route?</div>
+   <div class="card"><b>Via Bern, +18 min</b><br>Fewest delays on this line in the last hour, seats free, platform 7 is a 2 min walk.</div>
+   <div class="card red"><b>Not sure</b><br>The repair might finish earlier. I'll tell you if waiting becomes better.</div>
+   <div class="card">Based on live timetable data and past disruptions on this line.</div>
+   <span class="pill">Got it</span>
+  </div></div>
+  <div class="phone"><div class="scr">
+   <div class="bar"><span>8:40</span><span>Reroute</span></div>
+   <div class="ttl">On your way</div>
+   <div class="card dark">Arrive Zurich HB 9:47<br><span style="color:#bbb">Originally 9:29</span></div>
+   <div class="card">Want me to tell your 10:00 meeting you might be late?<div class="row" style="margin-top:8px"><span class="chip" style="background:#111;color:#fff">Draft message</span><span class="chip" style="background:#fff">No</span></div></div>
+   <div class="card">Was this suggestion helpful? <span class="src">Yes</span> · <span class="src">No</span></div>
+  </div></div>
+ </div>
+ <h3 style="margin:32px 0 6px">How I'd measure success</h3>
+ <div class="measure"><div><b>Decision time</b>from alert to choice, against the current timetable app</div><div><b>Good outcomes</b>share of choices that were right in hindsight</div><div><b>Trust over time</b>do people still follow suggestions after one wrong one?</div></div>
+</div></section>
+
+<section class="band case" id="kit"><div class="wrap">
+ <div class="chead">
+  <div><div class="k">Case study 3</div><h2>Trust Kit: a small design system for AI interfaces</h2></div>
+  <dl class="facts"><div><dt>Role</dt><dd>Design system designer</dd></div><div><dt>Timeline</dt><dd><span class="todo">e.g. 2 weeks, 2026</span></dd></div><div><dt>Tools</dt><dd>Figma variables, components, Claude Code</dd></div><div><dt>Type</dt><dd>Open Figma library</dd></div></dl>
+ </div>
+ <div class="body">
+  <div>
+   <h3>The problem</h3>
+   <p>While designing Klar and Reroute I kept rebuilding the same parts: confidence labels, source links, "AI is thinking" states, feedback buttons, error messages. Every AI product needs them, yet most design systems have none.</p>
+   <p>Trust Kit turns them into accessible, documented components with light and dark modes, built with Figma variables, so any team can reuse them.</p>
+   <h3>What's inside</h3>
+   <ul class="dec">
+    <li><b>Confidence label</b>3 levels with words, colour and icon, so it never relies on colour alone.</li>
+    <li><b>Source citation</b>Inline, card and highlight variants.</li>
+    <li><b>Generation states</b>Thinking, streaming, stopped, failed, with a "stop" control always visible.</li>
+    <li><b>Feedback and undo</b>Rate, correct and revert any AI action.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="kit" aria-label="Sample sheet of Trust Kit components">
+    <section><h4>Confidence label</h4><span class="chip" style="background:#d8f0dd">● Sure</span><span class="chip" style="background:#fff1c2">◐ Likely</span><span class="chip" style="background:#fdecea">○ Unsure</span></section>
+    <section><h4>Source citation</h4>Deadline is 31 March <span class="src">[1]</span><br><span style="color:#666">[1] Letter, line 4</span></section>
+    <section><h4>Generation state</h4><div class="row"><span>Writing answer…</span><span class="chip" style="background:#111;color:#fff">Stop</span></div></section>
+    <section><h4>Feedback</h4><span class="chip" style="border:1px solid #bbb">Helpful</span><span class="chip" style="border:1px solid #bbb">Wrong</span><span class="chip" style="border:1px solid #bbb">Correct it</span></section>
+    <section><h4>Error, honest</h4>I couldn't read page 2. <span class="src">Retake photo</span></section>
+    <section><h4>Undo AI action</h4><div class="row"><span>Added to calendar</span><span class="src">Undo</span></div></section>
+   </div>
+   <h3 style="margin-top:22px">Accessibility</h3>
+   <p>All text meets WCAG 2.2 AA contrast in both modes; state changes are announced to screen readers; nothing depends on colour alone. <span class="todo">Add a link to the published Figma library</span></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band process" id="process"><div class="wrap">
+ <h2>How I work with AI</h2>
+ <p style="margin-top:14px">AI makes me faster at the parts that are slow; the judgement stays with me. This is my usual flow.</p>
+ <div class="flow">
+  <div><b>Research</b><div class="me">plan and run interviews</div><div class="ai">transcripts, first pass at themes</div></div>
+  <div><b>Synthesis</b><div class="me">decide which insights matter</div><div class="ai">cluster notes, find contradictions</div></div>
+  <div><b>Explore</b><div class="me">sketch, pick a direction</div><div class="ai">layout and copy variants to react to</div></div>
+  <div><b>Prototype</b><div class="me">design flows in Figma</div><div class="ai">working coded prototype with a real model</div></div>
+  <div><b>Test</b><div class="me">moderate sessions, decide changes</div><div class="ai">summaries of session notes</div></div>
+ </div>
+</div></section>
+
+<section class="band about" id="about" style="background:var(--plane)"><div class="wrap">
+ <div>
+  <h2>About me</h2>
+  <p style="margin-top:16px">I'm Hanna, a designer from Kyiv, now living near Zurich. From 2021 to 2023 I worked as a freelance UX/UI designer and delivered 10+ web and mobile interfaces for startups and small businesses. I'm also completing a B.A. in Philology and Translation.</p>
+  <p>Sign language is one of my native languages: I interpreted for hearing-impaired teenagers for four years and have tested my designs with the deaf community. Daily work with customers in Swiss cafés keeps me close to how real people behave under pressure.</p>
+  <p>I care about interfaces that are honest about what technology can and can't do, and about designing for people who are new to a country, a language or a system.</p>
+ </div>
+ <div class="skills">
+  <div><h3>Design</h3>User research · journey mapping · wireframes · prototyping · design systems · usability testing · accessibility (WCAG 2.2)</div>
+  <div><h3>AI product</h3>Conversational UX · explainability and trust patterns · prompt design · designing for errors and uncertainty</div>
+  <div><h3>Tools</h3>Figma (variables, auto layout, prototyping) · FigJam · HTML · CSS · JavaScript · React · Python · GitHub · Claude Code · ChatGPT</div>
+  <div><h3>Languages</h3>Ukrainian, Russian and sign language (native) · English C1 · German B2 (certificate) · Swiss German (understanding)</div>
+ </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+ <h2>Looking for an internship or junior role in AI or product design.</h2>
+ <div style="font-size:18px;line-height:1.9"><a href="mailto:anastekolnikova@gmail.com">anastekolnikova@gmail.com</a><br><a href="https://github.com/hannastiekolnikova">GitHub</a> · <a href="https://www.behance.net/annstekolnikova">Behance</a> · <span class="todo">LinkedIn</span></div>
+</div></footer>
+</body>
+</html>
