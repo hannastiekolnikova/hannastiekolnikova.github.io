@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f0);--soft:light-dark(#5a5a5a,#b4b4b0);--plane:light-dark(#f1f1ee,#1c1c1b);--line:light-dark(#dcdcd8,#333);--red:#e2231a;--redink:light-dark(#c41b13,#ff5a4f)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f2f2f0);--soft:light-dark(#5a5a5a,#b4b4b0);--plane:light-dark(#f1f1ee,#1c1c1b);--line:light-dark(#dcdcd8,#333);--red:#e2231a;--redink:light-dark(#c41b13,#ff5a4f);--onred:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -28,7 +28,7 @@ nav b i{display:inline-block;width:12px;height:12px;background:var(--red);margin
 nav a{text-decoration:none;font-weight:500;padding:10px 2px}
 nav a:hover,nav a:focus-visible{color:var(--redink)}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn.main{background:var(--red);border-color:var(--red);color:var(--onred)}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .todo{display:inline;background:light-dark(#fff3b0,#4a3f00);color:var(--ink);padding:1px 6px;font-size:14px;border-radius:3px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -101,10 +101,10 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3
 .about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .skills{display:grid;gap:18px}
 .skills h3{font-size:17px;margin-bottom:8px}
-footer{background:var(--red);color:#fff}
+footer{background:var(--red);color:var(--onred)}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
 footer h2{max-width:16ch}
-footer a{color:#fff;font-weight:600}
+footer a{color:var(--onred);font-weight:600}
 footer .todo{color:#111}
 @media(max-width:900px){.hero .wrap,.chead,.body,.about .wrap{grid-template-columns:minmax(0,1fr)}.grid3,.measure{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:460px}}
 @media(max-width:520px){.stage .phone:last-child{display:none}.stage .phone:first-child{transform:none}.flow,.kit{grid-template-columns:minmax(0,1fr)}nav a{display:none}nav a.cv{display:inline}}
@@ -121,7 +121,7 @@ footer .todo{color:#111}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b><i></i>Hanna Stiekolnikova</b><a href="#work">Work</a><a href="#process">How I work with AI</a><a href="#about">About</a><a class="cv" href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b><i></i>Hanna Stiekolnikova</b><a href="#work">Work</a><a href="#tools">Tools</a><a href="#process">How I work with AI</a><a href="#about">About</a><a class="cv" href="#contact">Contact</a></div></nav>
 
 <header class="band hero"><div class="wrap">
  <div>
@@ -164,7 +164,7 @@ footer .todo{color:#111}
 <section class="band case" id="klar"><div class="wrap">
  <div class="chead">
   <div><div class="k">Case study 1</div><h2>Klar: an AI that explains official letters, and admits what it doesn't know</h2></div>
-  <dl class="facts"><div><dt>Role</dt><dd>Solo designer: research, UX, UI, prototype</dd></div><div><dt>Timeline</dt><dd><span class="todo">e.g. 4 weeks, 2026</span></dd></div><div><dt>Tools</dt><dd>Figma, FigJam, Claude, Claude Code</dd></div><div><dt>Type</dt><dd>Concept project</dd></div></dl>
+  <dl class="facts"><div><dt>Role</dt><dd>Solo designer: research, UX, UI, prototype</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Figma, FigJam, Claude, Claude Code</dd></div><div><dt>Type</dt><dd>Concept project</dd></div></dl>
  </div>
  <div class="body">
   <div>
@@ -174,7 +174,7 @@ footer .todo{color:#111}
    <h3>Process</h3>
    <div class="steps"><div><b>Interviews</b>newcomers about their last confusing letter</div><div class="ai"><b>Synthesis</b>affinity map, AI-assisted clustering</div><div><b>Concepts</b>3 directions, sketched</div><div class="ai"><b>Prototype</b>working LLM prototype in code</div><div><b>Test</b>usability sessions</div></div>
    <p class="note">Red outline: steps where I used AI to go faster.</p>
-   <p><span class="todo">Add your real numbers: how many people you interviewed and tested with, and 2 quotes</span></p>
+   <p class="note">User research with newcomers to Switzerland is in progress. Findings and quotes will be added here.</p>
   </div>
   <div>
    <h3>Key design decisions</h3>
@@ -213,13 +213,13 @@ footer .todo{color:#111}
  </div>
  <h3 style="margin:32px 0 6px">How I'd measure success</h3>
  <div class="measure"><div><b>Time to understand</b>seconds until a tester can say what to do and by when</div><div><b>Correct actions</b>share of testers who act correctly on a tricky letter</div><div><b>Checked claims</b>how often people open the source, and whether trust fits accuracy</div></div>
- <p style="margin-top:14px"><span class="todo">After testing: add results and what you changed because of them</span></p>
+ 
 </div></section>
 
 <section class="band case alt" id="reroute"><div class="wrap">
  <div class="chead">
   <div><div class="k">Case study 2</div><h2>Reroute: disruption alerts for travellers who can't hear the announcement</h2></div>
-  <dl class="facts"><div><dt>Role</dt><dd>Solo designer: research in sign language, UX, UI</dd></div><div><dt>Timeline</dt><dd><span class="todo">e.g. 3 weeks, 2026</span></dd></div><div><dt>Tools</dt><dd>Figma, FigJam, ChatGPT, Claude</dd></div><div><dt>Type</dt><dd>Concept project</dd></div></dl>
+  <dl class="facts"><div><dt>Role</dt><dd>Solo designer: research in sign language, UX, UI</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Figma, FigJam, ChatGPT, Claude</dd></div><div><dt>Type</dt><dd>Concept project</dd></div></dl>
  </div>
  <div class="body">
   <div>
@@ -228,7 +228,7 @@ footer .todo{color:#111}
    <p>An AI can predict delays and suggest alternatives, but predictions are uncertain. <b>How can AI turn a spoken announcement into a visual decision, with its uncertainty, in a 10-second glance?</b></p>
    <h3>Process</h3>
    <div class="steps"><div><b>Interviews</b>deaf and hard-of-hearing commuters, in sign language</div><div class="ai"><b>Journey map</b>emotions and decision points</div><div><b>Co-design</b>workshop with deaf participants</div><div class="ai"><b>Variants</b>AI-generated layout options, I chose and refined</div><div><b>Test</b>timed choice test on a platform</div></div>
-   <p><span class="todo">Add your real numbers and a photo of the journey map</span></p>
+   <p class="note">Co-design sessions with deaf and hard-of-hearing travellers are in progress.</p>
   </div>
   <div>
    <h3>Key design decisions</h3>
@@ -270,7 +270,7 @@ footer .todo{color:#111}
 <section class="band case" id="kit"><div class="wrap">
  <div class="chead">
   <div><div class="k">Case study 3</div><h2>Trust Kit: a small design system for AI interfaces</h2></div>
-  <dl class="facts"><div><dt>Role</dt><dd>Design system designer</dd></div><div><dt>Timeline</dt><dd><span class="todo">e.g. 2 weeks, 2026</span></dd></div><div><dt>Tools</dt><dd>Figma variables, components, Claude Code</dd></div><div><dt>Type</dt><dd>Open Figma library</dd></div></dl>
+  <dl class="facts"><div><dt>Role</dt><dd>Design system designer</dd></div><div><dt>Timeline</dt><dd>2026</dd></div><div><dt>Tools</dt><dd>Figma variables, components, Claude Code</dd></div><div><dt>Type</dt><dd>Open-source React kit</dd></div></dl>
  </div>
  <div class="body">
   <div>
@@ -297,6 +297,17 @@ footer .todo{color:#111}
    <h3 style="margin-top:22px">Accessibility</h3>
    <p>All text meets WCAG 2.2 AA contrast in both modes; state changes are announced to screen readers; nothing depends on colour alone.</p><p><b>Now in code:</b> <a href="https://hannastiekolnikova.github.io/trust-kit/">live React demo</a> · <a href="https://github.com/hannastiekolnikova/trust-kit">source on GitHub</a></p>
   </div>
+ </div>
+</div></section>
+
+<section class="band" id="tools" style="border-top:1px solid var(--line)"><div class="wrap">
+ <h2>Tools I built</h2>
+ <p class="note" style="margin-top:10px">Small open-source tools from my accessibility toolkit. Each one solves a problem I kept running into as a designer.</p>
+ <div class="grid3">
+  <a class="tile" href="https://hannastiekolnikova.github.io/trust-kit/"><h3>Trust Kit</h3><small>React · live demo</small><p>Accessible components for AI interfaces: confidence labels, citations, undo, human handoff.</p><span class="tag">React</span><span class="tag">WCAG 2.2 AA</span></a>
+  <a class="tile" href="https://github.com/hannastiekolnikova/a11y-palette"><h3>a11y-palette</h3><small>Python · design tokens</small><p>Turns one brand colour into a full palette, tests every shade and exports tokens for Figma and CSS.</p><span class="tag">Python</span><span class="tag">OKLab</span></a>
+  <a class="tile" href="https://github.com/hannastiekolnikova/dakty"><h3>Dakty</h3><small>Python · computer vision</small><p>A game that teaches the Ukrainian fingerspelling alphabet with a webcam. I trained it on my own signing as a native signer.</p><span class="tag">MediaPipe</span><span class="tag">Sign language</span></a>
+  <a class="tile" href="https://github.com/hannastiekolnikova/contrast-check"><h3>contrast-check</h3><small>Python · command line</small><p>Checks colour pairs against WCAG 2.2 and suggests the closest colour that passes.</p><span class="tag">Python</span><span class="tag">WCAG</span></a>
  </div>
 </div></section>
 
@@ -329,7 +340,7 @@ footer .todo{color:#111}
 
 <footer class="band" id="contact"><div class="wrap">
  <h2>Looking for an internship or junior role in AI or product design.</h2>
- <div style="font-size:18px;line-height:1.9"><a href="mailto:anastekolnikova@gmail.com">anastekolnikova@gmail.com</a><br><a href="https://github.com/hannastiekolnikova">GitHub</a> · <a href="https://www.behance.net/annstekolnikova">Behance</a> · <span class="todo">LinkedIn</span></div>
+ <div style="font-size:18px;line-height:1.9"><a href="mailto:anastekolnikova@gmail.com">anastekolnikova@gmail.com</a><br><a href="https://github.com/hannastiekolnikova">GitHub</a> · <a href="https://www.behance.net/annstekolnikova">Behance</a></div>
 </div></footer>
 </body>
 </html>
